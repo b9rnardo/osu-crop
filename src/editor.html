@@ -1,0 +1,38 @@
+<dialog aria-labelledby="title" lang="en">
+  <header>
+    <h1 id="title">osu! crop <span>/</span> <bdi id="target"></bdi></h1>
+    <button class="plain" id="theme" aria-label="toggle theme" title="toggle theme">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg>
+    </button>
+    <button class="plain" id="close" aria-label="close" title="close (esc)">
+      <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+    </button>
+  </header>
+  <main hidden>
+    <div class="stage" tabindex="0" aria-label="crop area, move with arrow keys">
+      <div class="frame"><img alt="crop" draggable="false"></div>
+    </div>
+    <aside>
+      <div><div id="file"></div><div id="meta"></div></div>
+      <section id="controls">
+        <label class="row" for="zoom">zoom <output>100%</output></label>
+        <input type="range" min="100" max="800" value="100" id="zoom">
+        <div class="tools">
+          <button id="left" title="rotate left" aria-label="rotate left"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+          <button id="right" title="rotate right" aria-label="rotate right"><svg viewBox="0 0 24 24"><path d="M21 4v6h-6m6 0a9 9 0 1 0-2 8"/></svg></button>
+          <button id="horizontal" title="flip horizontally" aria-label="flip horizontally"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 5v14H2ZM16 5v14h6Z"/></svg></button>
+          <button id="vertical" title="flip vertically" aria-label="flip vertically"><svg viewBox="0 0 24 24"><path d="M2 12h20M5 8h14V2ZM5 16h14v6Z"/></svg></button>
+        </div>
+        <button id="reset" class="plain">reset</button>
+        <div id="hint">drag to move · scroll to zoom</div>
+      </section>
+      <section><div class="row"><span id="label">crop</span><span id="ratio"></span></div><small id="size"></small><small id="limit"></small></section>
+    </aside>
+  </main>
+  <footer>
+    <div id="status" role="status" aria-live="polite">opening image…</div>
+    <button id="cancel" class="plain">cancel</button>
+    <button id="back" hidden>edit</button>
+    <button id="apply" class="primary" hidden>preview</button>
+  </footer>
+</dialog>
