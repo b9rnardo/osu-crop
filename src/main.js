@@ -119,7 +119,7 @@ async function open(input, file, target) {
     $('#controls').hidden = apply.hidden = false;
     $('#label').textContent = 'crop';
     apply.textContent = 'preview';
-    report('review before uploading');
+    report('');
     render();
   }
 
@@ -127,13 +127,17 @@ async function open(input, file, target) {
   for (const name of ['mousedown', 'click', 'keydown', 'keyup', 'keypress']) {
     root.addEventListener(name, (e) => e.stopPropagation());
   }
-  dialog.classList.toggle('light', light);
-  $('#theme').onclick = () => {
-    light = dialog.classList.toggle('light');
-  };
+  const theme = $('#theme');
+  function setTheme(isLight) {
+    light = isLight;
+    dialog.classList.toggle('light', light);
+    theme.title = light ? 'switch to dark mode' : 'switch to light mode';
+    theme.setAttribute('aria-label', theme.title);
+  }
+  setTheme(light);
+  theme.onclick = () => setTheme(!light);
   $('#target').textContent = target.name;
   $('#ratio').textContent = target.ratio + ':1';
-  $('#limit').textContent = 'under ' + bytes(target.limit);
   $('#close').onclick = $('#cancel').onclick = close;
   dialog.oncancel = (e) => {
     e.preventDefault();
@@ -249,7 +253,7 @@ async function open(input, file, target) {
         blob.type.slice(6) +
         (frames ? ' · ' + frames.length + ' frames' : '');
       const reduced = frames && frames.length < gif.frames.length;
-      report(bytes(blob.size) + (keep ? ' · original gif' : reduced ? ' · fewer frames' : ''));
+      report(bytes(blob.size) + (reduced ? ' · fewer frames' : ''));
       apply.textContent = 'upload';
     }
 

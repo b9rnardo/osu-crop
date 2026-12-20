@@ -43,6 +43,9 @@ button.primary { background: var(--ink); color: var(--page); border-color: var(-
 button.primary:hover:enabled { color: var(--page); background: var(--ink); opacity: .85; }
 button.plain { border-color: transparent; padding-inline: 6px; }
 svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+#theme svg { width: 18px; height: 18px; }
+#theme:hover svg { stroke-width: 2; }
+dialog.light .sun, dialog:not(.light) .moon { display: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 main { display: grid; grid-template-columns: minmax(0, 1fr) 211px; gap: 24px; margin-block: 22px; }
 .stage {
@@ -88,8 +91,8 @@ aside { display: flex; flex-direction: column; gap: 18px; }
 .tools button { flex: 1; }
 section { padding-top: 17px; border-top: 1px solid var(--line); }
 #file { color: var(--ink); text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
-small, #meta, #status, #hint { display: block; color: var(--muted); font-size: 12px; }
-#meta, #hint, small { margin-top: 6px; }
+small, #meta, #status { display: block; color: var(--muted); font-size: 12px; }
+#meta, small { margin-top: 6px; }
 #status { margin-right: auto; overflow-wrap: anywhere; }
 #status.error { color: var(--error); }
 #zoom { width: 100%; accent-color: var(--accent); margin: 12px 0 0; }
@@ -104,9 +107,8 @@ footer { padding-top: 18px; border-top: 1px solid var(--line); flex-wrap: wrap; 
   .tools { margin: 0; grid-column: 1; }
   #reset { grid-area: 2/2; margin: 0; }
   #zoom { grid-row: 1; grid-column: 2; width: 100%; margin: 0; }
-  #hint { display: none; }
   .tools button { padding-inline: 3px; }
-  #status { flex-basis: 100%; }
+  #status:not(:empty) { flex-basis: 100%; }
   header, footer { gap: 5px; }
   h1 { font-size: 13px; }
   button { padding: 6px; }
@@ -118,6 +120,6 @@ footer { padding-top: 18px; border-top: 1px solid var(--line); flex-wrap: wrap; 
   section, footer { padding-top: 6px; }
   #meta { margin-top: 0; }
   #file { display: none; }
-  #limit, #size { margin-top: 2px; }
+  #size { margin-top: 2px; }
   .stage { height: clamp(115px, 100dvh - 402px, 55vw); }
 }

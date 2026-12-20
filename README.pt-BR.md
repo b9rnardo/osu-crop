@@ -2,7 +2,7 @@
 
 [English](./README.md) · **Português**
 
-Recorte seu avatar ou a capa do perfil no próprio osu! com o Tampermonkey. A versão 4.0.0 mostra o arquivo final antes do envio, inclusive quando ele é um GIF animado.
+Recorte seu avatar ou a capa do perfil no próprio osu! com o Tampermonkey. A versão 4.0.1 mostra o arquivo final antes do envio, inclusive quando ele é um GIF animado.
 
 **[Instalar ou atualizar o osu! crop](https://raw.githubusercontent.com/b9rnardo/osu-crop/main/osu-crop.user.js)** · [Configurações de avatar](https://osu.ppy.sh/home/account/edit#avatar)
 

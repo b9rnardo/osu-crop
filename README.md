@@ -2,7 +2,7 @@
 
 **English** · [Português](./README.pt-BR.md)
 
-Crop your avatar or profile cover right on osu! and preview the exact file before uploading. Version 4.0.0 supports animated GIFs, keyboard controls, and light and dark themes.
+Crop your avatar or profile cover right on osu! and preview the exact file before uploading. Version 4.0.1 supports animated GIFs, keyboard controls, and light and dark themes.
 
 **[Install or update osu! crop](https://raw.githubusercontent.com/b9rnardo/osu-crop/main/osu-crop.user.js)** · [Open avatar settings](https://osu.ppy.sh/home/account/edit#avatar)
 

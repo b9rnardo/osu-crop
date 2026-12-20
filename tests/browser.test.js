@@ -386,6 +386,12 @@ test('visual fixtures, responsive and theme', async (t) => {
     await page.setInputFiles(field, await picture(page, 1600, 900, 'scene'));
     await page.locator('#apply').waitFor();
     if (name === 'cover') await page.locator('#theme').click();
+    const dark = name === 'avatar';
+    assert.equal(await page.locator('#theme .sun').isVisible(), dark);
+    assert.equal(await page.locator('#theme .moon').isVisible(), !dark);
+    assert.equal(await page.locator('#theme').getAttribute('aria-label'), dark ? 'switch to light mode' : 'switch to dark mode');
+    assert.equal(await page.locator('#status').textContent(), '');
+    assert.doesNotMatch(await page.locator('dialog').innerText(), /review before|under [\d,]+ bytes|drag to move/i);
     await page.evaluate(() => document.fonts.ready);
     await page.locator('.stage').hover();
     await page.locator('dialog').evaluate((dialog) => dialog.focus());
